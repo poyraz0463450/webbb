@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hakkımızda – BRG Defence | Burgu Metal</title>
+    <meta name="description"
+        content="BRG Defence – Burgu Metal hakkında bilgi. Türkiye'nin önde gelen savunma sanayi üreticilerinden biri." />
+    <link rel="icon" href="assets/brg-logo.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600&family=Barlow+Condensed:wght@700;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --black: #1A1818;
+            --dark: #2A2A2A;
+            --card-bg: #F2F2F2;
+            --page-bg: #E8E8E8;
+            --border: #D0D0D0;
+            --accent: #F58220;
+            --accent-hover: #E07010;
+            --white: #FFFFFF;
+            --text: #1A1818;
+            --text-light: #666666;
+            --text-muted: #999999;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--page-bg);
+            color: var(--text);
+            font-family: 'Barlow', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ── HEADER ─── */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.2rem 4rem;
+            background: transparent;
+            border-bottom: 1px solid transparent;
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        header.bg {
+            background: rgba(26, 24, 24, 0.96);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.6rem;
+            letter-spacing: 0.25em;
+            color: var(--text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .logo-divider {
+            width: 1px;
+            height: 24px;
+            background: var(--border);
+        }
+
+        .logo-sub {
+            font-family: 'Barlow', sans-serif;
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            color: var(--text-light);
+            font-weight: 300;
+            text-transform: uppercase;
+        }
+
+        header.bg .logo {
+            color: var(--white);
+        }
+
+        header.bg .logo-sub {
+            color: #888;
+        }
+
+        header.bg .logo-divider {
+            background: #444;
+        }
+
+        /* ── LANG SWITCHER ─── */
+        .lang-switcher {
+            display: flex;
+            gap: 0.5rem;
+            margin-left: 2rem;
+            padding: 0.3rem;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        header.bg .lang-switcher {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-light);
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.2rem 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        header.bg .lang-btn {
+            color: #888;
+        }
+
+        .lang-btn.active {
+            color: var(--white);
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            font-weight: 600;
+            transition: color 0.2s;
+            position: relative;
+        }
+
+        header.bg nav a {
+            color: #ccc;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        header.bg nav a:hover {
+            color: var(--white);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .header-cta {
+            padding: 0.6rem 1.6rem;
+            background: var(--accent);
+            color: var(--white) !important;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 0.2em;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: background 0.2s;
+        }
+
+        .header-cta:hover {
+            background: var(--accent-hover);
+        }
+
+        /* MOBILE NAV */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2px;
+            background: var(--text);
+            transition: 0.3s;
+        }
+
+        header.bg .hamburger span {
+            background: var(--white);
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 2rem;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                height: 100vh;
+                background: var(--black);
+                flex-direction: column;
+                justify-content: center;
+                transition: 0.4s;
+                z-index: 1000;
+            }
+
+            nav.open {
+                right: 0;
+            }
+        }
+
+        .page-hero {
+            padding-top: 160px;
+            padding-bottom: 6rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+            background: radial-gradient(ellipse 60% 40% at 50% 100%, rgba(245, 130, 32, 0.08) 0%, transparent 80%);
+        }
+
+        .timeline {
+            margin: 4rem 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .timeline-year {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.2rem;
+            letter-spacing: 0.05em;
+            color: var(--accent);
+            min-width: 90px;
+            line-height: 1;
+        }
+
+        .timeline-bar {
+            width: 2px;
+            background: linear-gradient(180deg, var(--accent), transparent);
+            flex-shrink: 0;
+        }
+
+        .timeline-content {
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+            flex: 1;
+        }
+
+        .timeline-content h4 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.4rem;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .timeline-content p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            line-height: 1.8;
+            font-weight: 400;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .team-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+
+        .team-card:hover {
+            border-color: var(--accent);
+        }
+
+        .team-avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-gold));
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .team-name {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .team-title {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.3rem;
+        }
+
+        /* ── CERTIFICATIONS (HAKKIMIZDA) ── */
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1px;
+            background: var(--border);
+            margin-top: 3rem;
+        }
+
+        .cert-card {
+            background: var(--white);
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            transition: background 0.3s;
+        }
+
+        .cert-card:hover {
+            background: #FAFAFA;
+        }
+
+        .cert-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cert-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.6rem;
+            letter-spacing: 0.08em;
+            color: var(--text);
+            margin-bottom: 0.4rem;
+        }
+
+        .cert-desc {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            color: var(--text-light);
+            text-transform: uppercase;
+        }
+
+        /* ── FOOTER overrides ── */
+        footer {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        footer a {
+            transition: color 0.25s;
+        }
+
+        footer a:hover {
+            color: var(--accent) !important;
+        }
+    </style>
+</head>
+
+<body style="cursor:auto;">
+
+    <canvas id="particles"></canvas>
+    <header id="nav" class="bg">
+        <a href="index.html" class="logo">
+            BRG <span>DEFENCE</span>
+            <div class="logo-divider"></div>
+            <span class="logo-sub">Burgu Metal</span>
+        </a>
+        <nav class="nav-links">
+            <a href="index.html" data-i18n="nav.home">Anasayfa</a>
+            <a href="hakkimizda.html" data-i18n="nav.about">Kurumsal</a>
+            <a href="urunler.html" data-i18n="nav.products">Ürünler</a>
+            <a href="iletisim.html" class="header-cta" data-i18n="nav.contact">İletişim</a>
+
+            <div class="lang-switcher">
+                <button class="lang-btn" data-lang="tr" onclick="window.setLanguage('tr')">TR</button>
+                <button class="lang-btn" data-lang="en" onclick="window.setLanguage('en')">EN</button>
+            </div>
+        </nav>
+        <div class="hamburger">
+            <span></span><span></span><span></span>
+        </div>
+    </header>
+
+    <!-- PAGE HERO -->
+    <div class="page-hero">
+        <div class="container">
+            <div class="hero-tag" data-i18n="about_page.hero.tag">Kurumsal</div>
+            <h1 class="hero-title" style="font-size:clamp(2rem,5vw,3.5rem);" data-i18n="about_page.hero.title">BRG
+                Defence<br />Hakkımızda</h1>
+            <p class="hero-sub" data-i18n="about_page.hero.sub">Türk savunma sanayisine özgün katkı.<br />Yerli tasarım,
+                küresel kalite.</p>
+        </div>
+    </div>
+
+    <!-- ABOUT CONTENT -->
+    <section class="py-section">
+        <div class="container">
+            <div class="about-grid">
+                <div>
+                    <div class="about-eyebrow reveal" data-i18n="about_page.content.eyebrow">── Kim Biz</div>
+                    <h2 class="about-title reveal" data-i18n="about_page.content.title">Burgu Metal &amp; BRG Defence
+                    </h2>
+                    <p class="about-text reveal" data-i18n="about_page.content.p1">BRG Defence – Burgu Metal, savunma
+                        sanayi alanında derin bir birikim ve
+                        özgün bir Türk mühendislik anlayışıyla faaliyet gösteren bir silah üreticisidir. İstanbul
+                        Pendik'teki modern tesisimizde, başta BRG9 pistol serisi olmak üzere çeşitli savunma ürünlerini
+                        yerli imkânlarla üretmekteyiz.</p>
+                    <p class="about-text reveal" data-i18n="about_page.content.p2">Kuruluşumuzdan bu yana kaliteyi,
+                        güvenilirliği ve sürdürülebilir
+                        üretimi temel prensiplerimiz olarak benimsedik. Türkiye'nin savunma sanayisine katkı sağlamayı
+                        ve uluslararası pazarlarda rekabetçi ürünler sunmayı misyon edindik.</p>
+                    <p class="about-text reveal" data-i18n="about_page.content.p3">Tüm ürünlerimizin tasarım ve üretim
+                        süreçleri, başarılı Türk mühendis
+                        ve teknisyenlerimiz tarafından Türkiye'de gerçekleştirilmektedir.</p>
+                </div>
+                <div class="reveal" id="about-viewer-container"
+                    style="background:var(--white);border:1px solid var(--border);border-radius:10px;overflow:hidden;position:relative;min-height:400px;display:flex;align-items:center;justify-content:center;">
+                    <div class="viewer-loading" id="about-loading"
+                        style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--gray);font-family:'Barlow Condensed',sans-serif;letter-spacing:0.2em;z-index:2;"
+                        data-i18n="common.loading">
+                        3D MODEL YÜKLENİYOR...</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIZYON MISYON -->
+    <section id="vizyon"
+        style="padding:5rem 0;background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">── İlkelerimiz</div>
+                <h2 class="section-title">Vizyon &amp; Misyon</h2>
+                <div class="section-line"></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:2rem;">
+                <div class="about-feat reveal" style="padding:2rem;">
+                    <div class="feat-icon" style="font-size:2rem;">🎯</div>
+                    <div class="feat-text">
+                        <h4 style="font-size:1.2rem;margin-bottom:0.8rem;">Vizyonumuz</h4>
+                        <p style="line-height:1.9;">Türkiye'nin yerli savunma sanayisini küresel ölçekte rekabetçi
+                            kılmak. Özgün tasarım ve yüksek teknoloji üretim kapasitesiyle dünya savunma pazarında söz
+                            sahibi bir marka olmak.</p>
+                    </div>
+                </div>
+                <div class="about-feat reveal reveal-delay-1" style="padding:2rem;">
+                    <div class="feat-icon" style="font-size:2rem;">🚀</div>
+                    <div class="feat-text">
+                        <h4 style="font-size:1.2rem;margin-bottom:0.8rem;">Misyonumuz</h4>
+                        <p style="line-height:1.9;">Güvenlik güçlerine ve savunma kurumlarına, yüksek kalite ve
+                            güvenilirlik standartlarını karşılayan, yerli imkânlarla üretilmiş mükemmel silah sistemleri
+                            sunmak.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MILESTONES / ZAMANÇİZGİSİ -->
+    <section style="padding:5rem 0;">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">── Tarihimiz</div>
+                <h2 class="section-title">Kilometre Taşları</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item reveal">
+                    <div class="timeline-year">2000</div>
+                    <div class="timeline-bar"></div>
+                    <div class="timeline-content">
+                        <h4>Kuruluş</h4>
+                        <p>Burgu Metal, İstanbul'da savunma sanayi odaklı metal işleme ve silah üretimi amacıyla
+                            kuruldu.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal reveal-delay-1">
+                    <div class="timeline-year">2008</div>
+                    <div class="timeline-bar"></div>
+                    <div class="timeline-content">
+                        <h4>BRG Markasının Doğuşu</h4>
+                        <p>BRG Defence markası altında ilk pistol tasarımı tamamlandı ve prototip üretimi başladı.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal reveal-delay-2">
+                    <div class="timeline-year">2015</div>
+                    <div class="timeline-bar"></div>
+                    <div class="timeline-content">
+                        <h4>BRG9 Elite GEN 1 – İlk Üretim</h4>
+                        <p>BRG9 Elite GEN 1'in seri üretimine geçildi. Yerli emniyet güçlerine ilk teslimatlar
+                            gerçekleştirildi.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal reveal-delay-3">
+                    <div class="timeline-year">2019</div>
+                    <div class="timeline-bar"></div>
+                    <div class="timeline-content">
+                        <h4>BRG9 Elite GEN 2 &amp; Tactical</h4>
+                        <p>Geniş Picatinny ray ve ambidekstral kontrollere sahip GEN 2 ile supresör uyumlu Tactical
+                            modeli tanıtıldı.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-year">2022</div>
+                    <div class="timeline-bar"></div>
+                    <div class="timeline-content">
+                        <h4>BRG9 FD &amp; İhracat Atılımı</h4>
+                        <p>Ağır hizmet serisi BRG9 FD lansmanı gerçekleşti. 40'ı aşkın ülkeye ihracat başladı.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CERTİFİCATIONS -->
+    <section id="sertifikalar" class="certs-section"
+        style="padding:5rem 0;background:var(--page-bg);border-top:1px solid var(--border);">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">── Belgeler</div>
+                <h2 class="section-title">Sertifikalar</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="certs-grid">
+                <div class="cert-card reveal">
+                    <div class="cert-icon">🏅</div>
+                    <div class="cert-name">TSE</div>
+                    <div class="cert-desc">Türk Standartları Enstitüsü</div>
+                </div>
+                <div class="cert-card reveal reveal-delay-1">
+                    <div class="cert-icon">⚙️</div>
+                    <div class="cert-name">ISO 9001:2015</div>
+                    <div class="cert-desc">Kalite Yönetim Sistemi</div>
+                </div>
+                <div class="cert-card reveal reveal-delay-2">
+                    <div class="cert-icon">🛡️</div>
+                    <div class="cert-name">SSB Onaylı</div>
+                    <div class="cert-desc">Savunma Sanayii Başkanlığı</div>
+                </div>
+                <div class="cert-card reveal reveal-delay-3">
+                    <div class="cert-icon">🌐</div>
+                    <div class="cert-name">NATO STANAG</div>
+                    <div class="cert-desc">Standart Uyumlu Ürün</div>
+                </div>
+                <div class="cert-card reveal reveal-delay-4">
+                    <div class="cert-icon">✅</div>
+                    <div class="cert-name">CE Uygunluk</div>
+                    <div class="cert-desc">Avrupa Direktifleri</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-top"
+            style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem; padding: 4rem 0; border-top: 1px solid var(--border);">
+            <div class="footer-brand">
+                <a href="#" class="logo" style="margin-bottom:1.5rem">
+                    BRG <span>&nbsp;DEFENCE</span>
+                </a>
+                <p style="color:var(--gray); font-size:0.9rem; max-width:300px; line-height:1.7;">
+                    Yüksek kaliteli savunma sanayii çözümleri ve hassas mühendislik ile yerli üretim pistol
+                    teknolojileri.
+                </p>
+            </div>
+            <div class="footer-col" style="padding: 0 1rem 0 0;">
+                <div
+                    style="font-family:'Barlow Condensed',sans-serif;font-size:0.75rem;letter-spacing:0.2em;color:var(--white);font-weight:700;margin-bottom:1.5rem;">
+                    ÜRÜNLER</div>
+                <ul style="list-style:none;">
+                    <li><a href="urunler.html"
+                            style="color:var(--gray);text-decoration:none;font-size:0.85rem;display:block;margin-bottom:0.8rem;">BRG9
+                            ELITE GEN 1</a></li>
+                    <li><a href="urunler.html"
+                            style="color:var(--gray);text-decoration:none;font-size:0.85rem;display:block;margin-bottom:0.8rem;">BRG9
+                            ELITE GEN 2</a></li>
+                    <li><a href="urunler.html"
+                            style="color:var(--gray);text-decoration:none;font-size:0.85rem;display:block;margin-bottom:0.8rem;">TACTICAL</a>
+                    </li>
+                    <li><a href="urunler.html"
+                            style="color:var(--gray);text-decoration:none;font-size:0.85rem;display:block;margin-bottom:0.8rem;">BRG9
+                            FD</a></li>
+                    <li><a href="urunler.html"
+                            style="color:var(--gray);text-decoration:none;font-size:0.85rem;display:block;margin-bottom:0.8rem;">BRG9
+                            FDX</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <div
+                    style="font-family:'Barlow Condensed',sans-serif;font-size:0.75rem;letter-spacing:0.2em;color:var(--white);font-weight:700;margin-bottom:1.5rem;">
+                    KURUMSAL</div>
+                <ul style="list-style:none;">
+                    <li><a href="hakkimizda.html"
+                            style="color:var(--gray);text-decoration:none;font-size:0.85rem;display:block;margin-bottom:0.8rem;">Hakkımızda</a>
+                    </li>
+                    <li><a href="#"
+                            style="color:var(--gray);text-decoration:none;font-size:0.85rem;display:block;margin-bottom:0.8rem;">Sertifikalar</a>
+                    </li>
+                    <li><a href="#"
+                            style="color:var(--gray);text-decoration:none;font-size:0.85rem;display:block;margin-bottom:0.8rem;">Kariyer</a>
+                    </li>
+                    <li><a href="iletisim.html"
+                            style="color:var(--gray);text-decoration:none;font-size:0.85rem;display:block;margin-bottom:0.8rem;">İletişim</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <div
+                    style="font-family:'Barlow Condensed',sans-serif;font-size:0.75rem;letter-spacing:0.2em;color:var(--white);font-weight:700;margin-bottom:1.5rem;">
+                    BİZE ULAŞIN</div>
+                <ul style="list-style:none;">
+                    <li><a href="#"
+                            style="color:var(--gray);text-decoration:none;font-size:0.85rem;display:block;margin-bottom:0.8rem;">LinkedIn</a>
+                    </li>
+                    <li><a href="#"
+                            style="color:var(--gray);text-decoration:none;font-size:0.85rem;display:block;margin-bottom:0.8rem;">Instagram</a>
+                    </li>
+                    <li><a href="#"
+                            style="color:var(--gray);text-decoration:none;font-size:0.85rem;display:block;margin-bottom:0.8rem;">YouTube</a>
+                    </li>
+                    <li><a href="#"
+                            style="color:var(--gray);text-decoration:none;font-size:0.85rem;display:block;margin-bottom:0.8rem;">Twitter</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom"
+            style="display:flex;align-items:center;justify-content:space-between;padding:2rem 0;border-top:1px solid var(--border);">
+            <div style="font-size:0.8rem;color:var(--gray);">
+                © 2026 BRG DEFENCE. Tüm Hakları Saklıdır. <span>Burgu Metal A.Ş.</span>
+            </div>
+            <div style="font-size:0.7rem;color:var(--gray);">
+                Pendik / İstanbul · Türkiye
+            </div>
+        </div>
+    </footer>
+
+    <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+    <script type="module">
+        import * as THREE from 'three';
+        import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+        import Translator from './assets/js/translate.js';
+
+        // Translation Init
+        const translator = new Translator();
+        window.setLanguage = (l) => translator.switchLang(l);
+        translator.init();
+
+        // Protocol Check
+        const isLocalFile = window.location.protocol === 'file:';
+
+        function createViewer(containerId, modelPath) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const loading = container.querySelector('.viewer-loading');
+
+            if (isLocalFile) {
+                if (loading) loading.innerHTML = `
+          <div style="display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:1rem;color:var(--gray);text-align:center;opacity:0.8;">
+            <svg width="30" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2">
+              <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+            </svg>
+            <span style="font-family:'Barlow Condensed',sans-serif;font-size:.6rem;letter-spacing:0.2em;color:var(--red);">GÜVENLİK KISITLAMASI</span>
+            <span style="font-size:0.55rem;text-transform:none;">Live Server kullanın.</span>
+          </div>`;
+                return;
+            }
+
+            const w = container.clientWidth || 300;
+            const h = container.clientHeight || 400;
+
+            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(w, h);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
+            camera.position.set(0, 0, 3.5);
+
+            scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+            const key = new THREE.DirectionalLight(0xffffff, 1.4);
+            key.position.set(4, 6, 4); scene.add(key);
+            const rim = new THREE.PointLight(0xc8102e, 0.6, 15);
+            rim.position.set(-3, -1, 3); scene.add(rim);
+
+            const loader = new GLTFLoader();
+            loader.load(modelPath, (gltf) => {
+                const model = gltf.scene;
+
+                // Correct rotation for models exported horizontally BEFORE scaling
+                if (modelPath.includes('brg9-gen1.glb') || modelPath.includes('brg9-fdx.glb')) {
+                    model.rotation.x = -Math.PI / 2;
+                    model.rotation.z = -Math.PI / 2;
+                    model.updateMatrixWorld(true);
+                    model.rotateOnWorldAxis(new THREE.Vector3(0, 1, 0), Math.PI);
+                    model.updateMatrixWorld(true);
+                }
+
+                const box = new THREE.Box3();
+                model.traverse(child => {
+                    if (child.isMesh) {
+                        box.expandByObject(child);
+                    }
+                });
+                const center = box.getCenter(new THREE.Vector3());
+                const size = box.getSize(new THREE.Vector3());
+                const scale = 1.8 / Math.max(size.x, size.y, size.z);
+                model.scale.setScalar(scale);
+                model.position.sub(center.multiplyScalar(scale));
+
+                const pivot = new THREE.Group();
+                pivot.add(model);
+                scene.add(pivot);
+                if (loading) loading.style.display = 'none';
+
+                let angle = 0;
+                (function animate() {
+                    requestAnimationFrame(animate);
+                    angle += 0.005;
+                    model.rotation.y = angle;
+                    renderer.render(scene, camera);
+                })();
+            }, undefined, (err) => {
+                console.error("Model load error:", err);
+                if (loading) loading.innerHTML = '<span style="font-family:\'Barlow Condensed\',sans-serif;font-size:0.6rem;letter-spacing:0.1em;opacity:0.5;">Yüklenemedi</span>';
+            });
+
+            window.addEventListener('resize', () => {
+                const nw = container.clientWidth, nh = container.clientHeight || 400;
+                renderer.setSize(nw, nh);
+                camera.aspect = nw / nh;
+                camera.updateProjectionMatrix();
+            });
+        }
+
+        const runner = () => {
+            const header = document.getElementById('nav');
+            const hamburger = document.querySelector('.hamburger');
+            const navLinks = document.querySelector('.nav-links');
+            window.addEventListener('scroll', () => header.classList.toggle('bg', window.scrollY > 50));
+            hamburger.addEventListener('click', () => {
+                navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+                navLinks.classList.toggle('open');
+            });
+
+            const el = document.getElementById('about-viewer-container');
+            if (el) {
+                const obs = new IntersectionObserver(entries => {
+                    entries.forEach(e => {
+                        if (e.isIntersecting) { createViewer('about-viewer-container', 'models/brg9-gen2.glb'); obs.unobserve(e.target); }
+                    });
+                }, { threshold: 0.1 });
+                obs.observe(el);
+            }
+        };
+
+        if (document.readyState === 'complete') runner();
+        else window.addEventListener('load', runner);
+    </script>
+</body>
+
+</html>

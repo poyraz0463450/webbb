@@ -1,0 +1,2172 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BRG Defence – Burgu Metal | Savunma Sanayi</title>
+  <meta name="description"
+    content="BRG Defence – Türkiye'nin özgün yerli pistol üreticisi. BRG9 GEN 1, GEN 2, Tactical, FD serisi 9mm pistol." />
+  <link rel="icon" href="assets/brg-logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600&family=Barlow+Condensed:wght@700;900&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --black: #1A1818;
+      --dark: #2A2A2A;
+      --card-bg: #F2F2F2;
+      --page-bg: #E8E8E8;
+      --border: #D0D0D0;
+      --accent: #F58220;
+      --accent-hover: #E07010;
+      --white: #FFFFFF;
+      --text: #1A1818;
+      --text-light: #666666;
+      --text-muted: #999999;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--page-bg);
+      color: var(--text);
+      font-family: 'Barlow', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ── AGE GATE ─── */
+    #age-gate {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.97);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 2rem;
+      backdrop-filter: blur(10px);
+      transition: opacity 0.4s;
+    }
+
+    #age-gate .ag-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      letter-spacing: 0.3em;
+      color: var(--text);
+    }
+
+    #age-gate .ag-logo span {
+      color: var(--accent);
+    }
+
+    #age-gate .ag-line {
+      width: 60px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    #age-gate p {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      letter-spacing: 0.2em;
+      color: var(--text-light);
+      text-align: center;
+    }
+
+    #age-gate .ag-btns {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .ag-btn {
+      padding: 0.9rem 3rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.2em;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: all 0.25s;
+    }
+
+    .ag-btn.yes {
+      background: var(--accent);
+      color: var(--white);
+    }
+
+    .ag-btn.yes:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .ag-btn.no {
+      background: transparent;
+      color: var(--text-light);
+      border: 1px solid var(--border);
+    }
+
+    .ag-btn.no:hover {
+      border-color: var(--text-light);
+    }
+
+    /* ── HEADER ─── */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: transparent;
+      border-bottom: 1px solid transparent;
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    header.bg {
+      background: var(--black);
+      border-color: #333;
+    }
+
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.25em;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .logo-divider {
+      width: 1px;
+      height: 24px;
+      background: var(--border);
+    }
+
+    .logo-sub {
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      color: var(--text-light);
+      font-weight: 300;
+      text-transform: uppercase;
+    }
+
+    header.bg .logo {
+      color: var(--white);
+    }
+
+    header.bg .logo-divider {
+      background: #444;
+    }
+
+    header.bg .logo-sub {
+      color: #888;
+    }
+
+    /* ── LANG SWITCHER ─── */
+    .lang-switcher {
+      display: flex;
+      gap: 0.5rem;
+      margin-left: 2rem;
+      padding: 0.3rem;
+      background: rgba(0, 0, 0, 0.05);
+      border-radius: 4px;
+      transition: background 0.3s;
+    }
+
+    header.bg .lang-switcher {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-light);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    header.bg .lang-btn {
+      color: #888;
+    }
+
+    .lang-btn.active {
+      color: var(--white);
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 600;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    header.bg nav a {
+      color: #ccc;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    header.bg nav a:hover {
+      color: var(--white);
+    }
+
+    .header-cta {
+      padding: 0.6rem 1.6rem;
+      background: var(--accent);
+      color: var(--white) !important;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      font-weight: 700;
+      text-transform: uppercase;
+      transition: background 0.2s;
+    }
+
+    .header-cta:hover {
+      background: var(--accent-hover);
+    }
+
+    /* MOBILE NAV */
+    .hamburger {
+      display: none;
+      cursor: pointer;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .hamburger span {
+      width: 24px;
+      height: 2px;
+      background: var(--text);
+      transition: 0.3s;
+    }
+
+    header.bg .hamburger span {
+      background: var(--white);
+    }
+
+    @media (max-width: 768px) {
+      .hamburger {
+        display: flex;
+      }
+
+      nav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        height: 100vh;
+        background: var(--black);
+        flex-direction: column;
+        justify-content: center;
+        transition: 0.4s;
+        z-index: 1000;
+      }
+
+      nav.open {
+        right: 0;
+      }
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 120%, rgba(245, 130, 32, 0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 80% 20%, rgba(245, 130, 32, 0.04) 0%, transparent 60%);
+    }
+
+    .hero-grid-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    }
+
+    .hero-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.5em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 10vw, 9rem);
+      letter-spacing: 0.05em;
+      line-height: 0.9;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    .hero-title .line2 {
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-subtitle {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
+      color: var(--text-light);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 600;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 4rem;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text);
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      font-family: 'Barlow Condensed', sans-serif;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+
+      0%,
+      100% {
+        opacity: 0.4;
+        transform: scaleY(1);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scaleY(1.2);
+      }
+    }
+
+    /* ── PRODUCTS ─── */
+    .products {
+      padding: 8rem 0;
+      position: relative;
+      background: var(--page-bg);
+    }
+
+    .section-header {
+      padding: 0 4rem;
+      display: flex;
+      align-items: baseline;
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      letter-spacing: 0.1em;
+      line-height: 1;
+      color: var(--text);
+    }
+
+    .section-count {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.3em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+      margin-left: 2rem;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.5rem;
+      padding: 0 4rem;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s, box-shadow 0.3s;
+      min-height: 450px;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .card-canvas-container {
+      width: 100%;
+      height: 300px;
+      position: relative;
+      cursor: grab;
+      z-index: 1;
+    }
+
+    .card-loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      z-index: 2;
+    }
+
+    .showcase-watermark {
+      position: absolute;
+      top: 0.8rem;
+      right: 0.8rem;
+      padding: 0.25rem 0.7rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      z-index: 10;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    /* Keep badge colors specific to names acting as watermark/badges here */
+    .product-card:nth-child(1) .showcase-watermark {
+      background: #666666;
+    }
+
+    .product-card:nth-child(2) .showcase-watermark {
+      background: #605E91;
+    }
+
+    .product-card:nth-child(3) .showcase-watermark {
+      background: #55A1A1;
+    }
+
+    .product-card:nth-child(4) .showcase-watermark {
+      background: #444444;
+    }
+
+    .product-card:nth-child(5) .showcase-watermark {
+      background: #888888;
+    }
+
+    .product-card:nth-child(6) .showcase-watermark {
+      background: #999999;
+    }
+
+    .card-info {
+      position: relative;
+      z-index: 3;
+      margin-top: auto;
+      padding: 1.5rem 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid #D5D5D5;
+      background: transparent;
+    }
+
+    .card-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.05em;
+      font-weight: 400;
+      color: var(--text);
+      transition: color 0.3s;
+      line-height: 1;
+    }
+
+    .card-sublabel {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      letter-spacing: 0.1em;
+      margin-top: 0.4rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-family: 'Barlow Condensed', sans-serif;
+    }
+
+    .card-arrow {
+      font-size: 1.2rem;
+      color: var(--accent);
+      transition: 0.3s;
+      transform: translate(0, 0);
+      font-family: 'Arial', sans-serif;
+      font-weight: bold;
+    }
+
+    .product-card:hover .card-arrow {
+      transform: translate(3px, -3px);
+    }
+
+    .product-card:hover .card-label {
+      color: var(--accent);
+    }
+
+    /* ── SPECS SECTION ─── */
+    .specs-section {
+      padding: 100px 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .specs-tbl-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      overflow-x: auto;
+    }
+
+    .specs-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .specs-tbl thead tr {
+      border-bottom: 1px solid var(--accent);
+    }
+
+    .specs-tbl th {
+      padding: 1.2rem 1.5rem;
+      text-align: left;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .specs-tbl th.active {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .specs-tbl td {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-light);
+      white-space: nowrap;
+    }
+
+    .specs-tbl td:first-child {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      color: var(--text-light);
+    }
+
+    .specs-tbl td.val {
+      color: var(--text);
+    }
+
+    .specs-tbl tr:hover td {
+      background: rgba(0, 0, 0, 0.02);
+    }
+
+    /* ── CERTIFICATIONS ─── */
+    .cert-section {
+      padding: 60px 0;
+      background: var(--page-bg);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cert-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1px;
+      background: var(--border);
+      margin-top: 2.5rem;
+    }
+
+    .cert-item {
+      flex: 1;
+      min-width: 140px;
+      background: var(--white);
+      padding: 1.6rem 1rem;
+      text-align: center;
+      transition: background .25s;
+    }
+
+    .cert-item:hover {
+      background: #FAFAFA;
+    }
+
+    .cert-abbr {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: .08em;
+      color: #777;
+      margin-bottom: .3rem;
+    }
+
+    .cert-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .7rem;
+      letter-spacing: .15em;
+      color: var(--text-light);
+    }
+
+    /* ABOUT */
+    .about {
+      padding: 8rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      border-top: 1px solid var(--border);
+      align-items: center;
+    }
+
+    @media (max-width: 1024px) {
+      .about {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+    }
+
+    .about-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 2rem;
+    }
+
+    .about-badge-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    .about-badge-text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.4em;
+      color: var(--accent);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .about-heading {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 5vw, 5rem);
+      letter-spacing: 0.05em;
+      line-height: 0.95;
+      margin-bottom: 2.5rem;
+    }
+
+    .about-heading em {
+      font-style: normal;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.25);
+    }
+
+    /* UPDATED STAT GRID (USER MERGE) */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: 3rem;
+      overflow: hidden;
+    }
+
+    .stat-cell {
+      background: var(--card-bg);
+      padding: 1.8rem;
+      text-align: center;
+    }
+
+    .stat-n {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.4rem;
+      letter-spacing: .05em;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .stat-n span {
+      font-size: 1.2rem;
+      color: var(--accent);
+    }
+
+    .stat-l {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .68rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-top: .3rem;
+    }
+
+    .about-text {
+      font-size: 1rem;
+      line-height: 1.9;
+      color: var(--text-light);
+      margin-bottom: 1.5rem;
+      font-weight: 400;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 2.5rem;
+      background: var(--accent);
+      color: var(--white);
+      text-decoration: none;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.25em;
+      font-weight: 700;
+      text-transform: uppercase;
+      transition: 0.25s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      gap: 1.5rem;
+    }
+
+    /* CONTACT & FOOTER */
+    .contact {
+      padding: 6rem 4rem;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+    }
+
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 6rem;
+    }
+
+    @media (max-width: 1024px) {
+      .contact-inner {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .contact {
+        padding: 4rem 2rem;
+      }
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 2rem;
+    }
+
+    .contact-item-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      color: var(--accent);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .contact-item-value {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+    .form-submit {
+      padding: 1rem 3rem;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.2em;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .form-submit:hover {
+      background: var(--accent-hover);
+    }
+
+    footer {
+      padding: 4rem 4rem 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 4rem;
+    }
+
+    @media (max-width: 1024px) {
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem;
+      }
+
+      footer {
+        padding: 3rem 2rem;
+      }
+    }
+
+    .footer-col-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.4em;
+      color: var(--red);
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links a {
+      color: var(--gray);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: 0.2s;
+      display: block;
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: var(--gray);
+      font-weight: 300;
+    }
+
+    .footer-copy span {
+      color: var(--red);
+    }
+
+    .badge-gen1 {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .badge-gen2 {
+      background: linear-gradient(90deg, #b8882a, var(--gold));
+      color: #000;
+    }
+
+    .badge-tact {
+      background: #282828;
+      border: 1px solid #333;
+      color: #aaa;
+    }
+
+    .badge-fd {
+      background: rgba(230, 30, 30, 0.75);
+      color: #fff;
+    }
+
+    .showcase-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.3s;
+    }
+
+    .showcase-item:hover .showcase-arrow {
+      color: #fff;
+    }
+
+    /* ── ABOUT SECTION ─────────────── */
+    .section {
+      padding: 100px 0;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .sec-eyebrow {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .sec-eyebrow::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+      max-width: 60px;
+    }
+
+    .sec-title {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .sec-line {
+      width: 50px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--blue), var(--gold));
+      margin-bottom: 1.5rem;
+    }
+
+    .sec-text {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.5);
+      line-height: 1.9;
+      margin-bottom: 1rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .feat-list {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .feat {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem 1.2rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.6);
+      transition: border-color 0.3s;
+    }
+
+    .feat:hover {
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    .feat-ico {
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .feat strong {
+      display: block;
+      color: #fff;
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
+    }
+
+    /* Stat grid */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 3rem;
+    }
+
+    .stat {
+      background: var(--card);
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .stat-n {
+      font-family: 'Orbitron', monospace;
+      font-size: 2.2rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--blue), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-l {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    /* ── SPECS COMPARISON ──────────── */
+    .specs-section {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 80px 0;
+    }
+
+    .specs-table-wrap {
+      overflow-x: auto;
+      margin-top: 3rem;
+    }
+
+    .specs-cmp {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .specs-cmp thead tr {
+      border-bottom: 2px solid var(--blue);
+    }
+
+    .specs-cmp th {
+      padding: 1rem 1.5rem;
+      text-align: left;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .specs-cmp th:first-child {
+      color: var(--text-muted);
+    }
+
+    .specs-cmp th.active {
+      color: var(--text);
+    }
+
+    .specs-cmp td {
+      padding: 0.9rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-light);
+    }
+
+    .specs-cmp td:first-child {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .specs-cmp td.val {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .specs-cmp tr:hover td {
+      background: rgba(0, 0, 0, 0.04);
+    }
+
+    .specs-cmp .badge-cell {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .specs-check {
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .specs-dash {
+      color: var(--gray);
+    }
+
+    /* ── ABOUT & STATS ─── */
+    .about {
+      padding: 100px 4rem;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 6rem;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .about-heading {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      letter-spacing: 0.05em;
+      line-height: 0.95;
+      margin-bottom: 2.5rem;
+    }
+
+    .about-heading em {
+      font-style: normal;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.25);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .stat-cell {
+      background: var(--card-bg);
+      padding: 2.5rem;
+      text-align: center;
+      transition: background 0.3s;
+    }
+
+    .stat-cell:hover {
+      background: #E0E0E0;
+    }
+
+    .stat-n {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      letter-spacing: 0.05em;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .stat-n span {
+      font-size: 1.5rem;
+      color: var(--red);
+    }
+
+    .stat-l {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-top: 0.5rem;
+    }
+
+    /* ── CERTIFICATIONS ─── */
+    .cert-section {
+      padding: 60px 4rem;
+      background: var(--page-bg);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .cert-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1px;
+      background: var(--border);
+      margin-top: 3rem;
+    }
+
+    .cert-item {
+      flex: 1;
+      min-width: 140px;
+      background: var(--white);
+      padding: 2rem 1.5rem;
+      transition: background 0.3s;
+    }
+
+    .cert-item:hover {
+      background: #FAFAFA;
+    }
+
+    .cert-abbr {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.08em;
+      color: #777;
+      margin-bottom: 0.5rem;
+    }
+
+    .cert-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--text-light);
+      text-transform: uppercase;
+    }
+
+    /* ── CONTACT ───────────────────── */
+    .contact-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border);
+    }
+
+    .cstrip-item {
+      padding: 2.5rem 2rem;
+      border-right: 1px solid var(--border);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .cstrip-item:last-child {
+      border-right: none;
+    }
+
+    .cstrip-ico {
+      font-size: 1.8rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .cstrip-lbl {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .cstrip-val {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .cstrip-val a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.25s;
+    }
+
+    .cstrip-val a:hover {
+      color: var(--blue);
+    }
+
+    /* ── FOOTER ────────────────────── */
+    footer {
+      background: var(--black);
+      border-top: 1px solid var(--border);
+      padding: 3rem 0 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .footer-col h5 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-col ul li a {
+      font-size: 0.85rem;
+      color: #999;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover {
+      color: var(--accent);
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 2rem;
+      border-top: 1px solid #333;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-bottom p {
+      font-size: 0.75rem;
+      color: #666;
+    }
+
+    /* ── ANIMATIONS ────────────────── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-up.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-up.d1 {
+      transition-delay: 0.1s;
+    }
+
+    .fade-up.d2 {
+      transition-delay: 0.2s;
+    }
+
+    .fade-up.d3 {
+      transition-delay: 0.3s;
+    }
+
+    .fade-up.d4 {
+      transition-delay: 0.4s;
+    }
+
+    /* ── LOADER RING ───────────────── */
+    .loader-ring {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      border-top-color: var(--blue);
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .vl-txt {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* ── RESPONSIVE ────────────────── */
+    @media (max-width: 900px) {
+      .product-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .stat-row {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .contact-strip {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      #nav {
+        padding: 0 1.2rem;
+      }
+
+      .nav-links {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: #000;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        font-size: 1.3rem;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .product-card {
+        min-height: 360px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- AGE GATE -->
+  <div id="age-gate">
+    <div class="ag-logo">BRG <span>DEFENCE</span></div>
+    <div class="ag-line"></div>
+    <p data-i18n="age_gate.title">18 YAŞINDAN BÜYÜK MÜSÜNÜZ?</p>
+    <div class="ag-btns">
+      <button class="ag-btn yes" id="age-yes" data-i18n="age_gate.yes">EVET</button>
+      <button class="ag-btn no" onclick="window.location.href='https://www.google.com'"
+        data-i18n="age_gate.no">HAYIR</button>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header id="nav">
+    <a href="/" class="logo">
+      BRG <span>&nbsp;DEFENCE</span>
+      <div class="logo-divider"></div>
+      <span class="logo-sub">Burgu Metal</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#hero" data-i18n="nav.home">Anasayfa</a>
+      <a href="#about" data-i18n="nav.about">Kurumsal</a>
+      <a href="#products" data-i18n="nav.products">Ürünler</a>
+      <a href="#contact" class="header-cta" data-i18n="nav.contact">İletişim</a>
+
+      <div class="lang-switcher">
+        <button class="lang-btn" data-lang="tr" onclick="window.setLanguage('tr')">TR</button>
+        <button class="lang-btn" data-lang="en" onclick="window.setLanguage('en')">EN</button>
+      </div>
+    </nav>
+    <div class="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid-lines"></div>
+    <div id="hero-viewer-container" style="position:absolute; inset:0; z-index:0; pointer-events:none;"></div>
+    <div class="hero-eyebrow" style="position:relative; z-index:1;" data-i18n="hero.tag">Türk Savunma Sanayi
+      &nbsp;·&nbsp; Yerli Üretim</div>
+    <h1 class="hero-title" style="position:relative; z-index:1;">
+      <span data-i18n="hero.title">BRG</span><br>
+      <span class="line2" data-i18n="hero.title2">DEFENCE</span>
+    </h1>
+    <p class="hero-subtitle" style="position:relative; z-index:1;" data-i18n="hero.sub">Silahların Efendisi
+      &nbsp;·&nbsp; Precision
+      Engineering</p>
+    <div class="hero-scroll" style="position:relative; z-index:1;">
+      <div class="scroll-line"></div>
+      <span data-i18n="hero.scroll">Ürünleri İncele</span>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products" id="products">
+    <div class="section-header">
+      <span class="section-count">05 MODEL / ÜRÜN</span>
+      <h2 class="section-title">ÜRÜNLER</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="product-grid">
+      <!-- GEN 1 -->
+      <div class="product-card">
+        <div class="card-canvas-container" id="viewer-gen1">
+          <div class="card-loading">3D MODEL YÜKLENİYOR...</div>
+        </div>
+        <span class="showcase-watermark">GEN 1</span>
+        <div class="card-info">
+          <div>
+            <div class="card-label">BRG9 ELITE GEN 1</div>
+            <div class="card-sublabel">Elite Series · 9mm</div>
+          </div>
+          <div class="card-arrow">↗</div>
+        </div>
+      </div>
+
+      <!-- GEN 2 -->
+      <div class="product-card">
+        <div class="card-canvas-container" id="viewer-gen2">
+          <div class="card-loading">3D MODEL YÜKLENİYOR...</div>
+        </div>
+        <span class="showcase-watermark">GEN 2</span>
+        <div class="card-info">
+          <div>
+            <div class="card-label">BRG9 ELITE GEN 2</div>
+            <div class="card-sublabel">Elite Series · 9mm</div>
+          </div>
+          <div class="card-arrow">↗</div>
+        </div>
+      </div>
+
+      <!-- TACTICAL -->
+      <div class="product-card">
+        <div class="card-canvas-container" id="viewer-tactical">
+          <div class="card-loading">3D MODEL YÜKLENİYOR...</div>
+        </div>
+        <span class="showcase-watermark">TACTICAL</span>
+        <div class="card-info">
+          <div>
+            <div class="card-label">BRG9 TACTICAL</div>
+            <div class="card-sublabel">Tactical · 9mm</div>
+          </div>
+          <div class="card-arrow">↗</div>
+        </div>
+      </div>
+
+      <!-- FD -->
+      <div class="product-card">
+        <div class="card-canvas-container" id="viewer-fd">
+          <div class="card-loading">3D MODEL YÜKLENİYOR...</div>
+        </div>
+        <span class="showcase-watermark">FD</span>
+        <div class="card-info">
+          <div>
+            <div class="card-label">BRG9 FD</div>
+            <div class="card-sublabel">Full Size · 9mm</div>
+          </div>
+          <div class="card-arrow">↗</div>
+        </div>
+      </div>
+
+      <!-- FDX -->
+      <div class="product-card">
+        <div class="card-canvas-container" id="viewer-fdx">
+          <div class="card-loading">3D MODEL YÜKLENİYOR...</div>
+        </div>
+        <span class="showcase-watermark">FDX</span>
+        <div class="card-info">
+          <div>
+            <div class="card-label">BRG9 FDX</div>
+            <div class="card-sublabel">Full Size · 9mm</div>
+          </div>
+          <div class="card-arrow">↗</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── TECHNICAL COMPARISON ── -->
+  <section class="specs-section">
+    <div class="specs-tbl-container">
+      <div class="section-header" style="padding:0; margin-bottom:3rem;">
+        <span class="section-count">TEKNİK</span>
+        <h2 class="section-title">KARŞILAŞTIRMA</h2>
+      </div>
+      <table class="specs-tbl">
+        <thead>
+          <tr>
+            <th>Özellik</th>
+            <th class="active">BRG9 GEN 1</th>
+            <th class="active">BRG9 GEN 2</th>
+            <th class="active">BRG9 TACTICAL</th>
+            <th class="active">BRG9 FD</th>
+            <th class="active">BRG9 FDX</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Kalibre</td>
+            <td class="val">9mm Luger</td>
+            <td class="val">9mm Luger</td>
+            <td class="val">9mm Luger</td>
+            <td class="val">9mm Luger</td>
+            <td class="val">9mm Luger</td>
+          </tr>
+          <tr>
+            <td>Ateşleme</td>
+            <td class="val">Striker-Fired</td>
+            <td class="val">Striker-Fired</td>
+            <td class="val">Striker-Fired</td>
+            <td class="val">Striker-Fired</td>
+            <td class="val">Striker-Fired</td>
+          </tr>
+          <tr>
+            <td>Namlu Uzunluğu</td>
+            <td class="val">101 mm</td>
+            <td class="val">104 mm</td>
+            <td class="val">117 mm</td>
+            <td class="val">108 mm</td>
+            <td class="val">115 mm</td>
+          </tr>
+          <tr>
+            <td>Toplam Uzunluk</td>
+            <td class="val">185 mm</td>
+            <td class="val">190 mm</td>
+            <td class="val">212 mm</td>
+            <td class="val">193 mm</td>
+            <td class="val">200 mm</td>
+          </tr>
+          <tr>
+            <td>Ağırlık (boş)</td>
+            <td class="val">~740 g</td>
+            <td class="val">~760 g</td>
+            <td class="val">~820 g</td>
+            <td class="val">~780 g</td>
+            <td class="val">~800 g</td>
+          </tr>
+          <tr>
+            <td>Şarjör Kapasitesi</td>
+            <td class="val">17+1</td>
+            <td class="val">17+1</td>
+            <td class="val">20+1</td>
+            <td class="val">15+1</td>
+            <td class="val">17+1</td>
+          </tr>
+          <tr>
+            <td>Finish</td>
+            <td class="val">Parkerize</td>
+            <td class="val">Nitride</td>
+            <td class="val">DLC</td>
+            <td class="val">Fosfat</td>
+            <td class="val">Fosfat</td>
+          </tr>
+          <tr>
+            <td>Picatinny Ray</td>
+            <td class="val"><span class="specs-check">✓</span></td>
+            <td class="val"><span class="specs-check">✓</span></td>
+            <td class="val"><span class="specs-check">✓</span></td>
+            <td class="val"><span class="specs-check">✓</span></td>
+            <td class="val"><span class="specs-check">✓</span></td>
+          </tr>
+          <tr>
+            <td>Menşei</td>
+            <td class="val">🇹🇷 Türkiye</td>
+            <td class="val">🇹🇷 Türkiye</td>
+            <td class="val">🇹🇷 Türkiye</td>
+            <td class="val">🇹🇷 Türkiye</td>
+            <td class="val">🇹🇷 Türkiye</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-left">
+      <div class="about-badge">
+        <div class="about-badge-dot"></div>
+        <span class="about-badge-text" data-i18n="about.badge">Hakkımızda</span>
+      </div>
+      <h2 class="about-heading">
+        <span data-i18n="about.title">TÜRK</span><br>
+        <span data-i18n="about.title2">ZANAATKARLIĞI</span><br>
+        <em data-i18n="about.title_it">& YENİLİK</em>
+      </h2>
+      <div class="stat-grid">
+        <div class="stat-cell">
+          <div class="stat-n"><span class="stat-num" data-target="25">0</span><span>+</span></div>
+          <div class="stat-l" data-i18n="about.stat_exp">Yıl Tecrübe</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-n"><span class="stat-num" data-target="4">0</span></div>
+          <div class="stat-l" data-i18n="about.stat_models">Model</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-n"><span class="stat-num" data-target="40">0</span><span>+</span></div>
+          <div class="stat-l" data-i18n="about.stat_export">Ülke İhracat</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-n"><span>%</span><span class="stat-num" data-target="100">0</span></div>
+          <div class="stat-l" data-i18n="about.stat_local">Yerli Üretim</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-right">
+      <p class="about-text" data-i18n="about.p1">
+        <strong>BRG Defence – Burgu Metal</strong>, insanların kendilerini ve ülkelerini
+        kaliteli silahlarla korumalarına yardımcı olma tutkusuna sahiptir.
+      </p>
+      <p class="about-text" data-i18n="about.p2">
+        Tasarım ve Üretim Ekibimiz, şirket içi sonuçlar üretmek için el ele çalışıyor.
+        <strong>Kendi tescilli araçlarımızı</strong> geliştiriyor, ödünsüz kaliteyi
+        korurken verimliliği optimize ediyoruz.
+      </p>
+      <p class="about-text" data-i18n="about.p3">
+        Ateşli silahlarımızı <strong>TÜRKİYE'de tasarlayıp üreterek</strong>, yalnızca
+        yerel ekonomiye katkıda bulunmakla kalmıyoruz; aynı zamanda Türk zanaatkarlığının
+        zengin mirasını benimsiyoruz.
+      </p>
+      <a href="#contact" class="btn-primary">
+        <span data-i18n="about.btn">Daha Fazlasını Gör</span> <span style="margin-left:1rem">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ── CERTIFICATIONS ── -->
+  <section class="cert-section">
+    <div class="section-header" style="justify-content:center; margin-bottom:2rem; padding:0;">
+      <h2 class="section-title" data-i18n="certs.title">SERTİFİKALAR</h2>
+    </div>
+    <div class="cert-strip">
+      <div class="cert-item">
+        <div class="cert-abbr">TSE</div>
+        <div class="cert-name" data-i18n="certs.tse">Türk Standartları</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-abbr">ISO 9001</div>
+        <div class="cert-name" data-i18n="certs.iso">Kalite Yönetimi</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-abbr">SSB</div>
+        <div class="cert-name" data-i18n="certs.ssb">Savunma Sanayii</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-abbr">NATO</div>
+        <div class="cert-name" data-i18n="certs.nato">STANAG Uyumlu</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-abbr">CE</div>
+        <div class="cert-name" data-i18n="certs.ce">Avrupa Uygunluk</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ── -->
+  <section class="contact" id="contact">
+    <div class="section-header" style="padding:0; margin-bottom:4rem;">
+      <span class="section-count" data-i18n="contact.count">BİZE ULAŞIN</span>
+      <h2 class="section-title" data-i18n="contact.title">İLETİŞİM</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-label" data-i18n="contact.addr">ADRES</div>
+          <div class="contact-val">
+            Güllübağlar Mh. Kahramanlar Cd.<br>
+            No: 3-1-2 Pendik / İstanbul<br>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label" data-i18n="contact.phone">TELEFON</div>
+          <div class="contact-val">
+            <a href="tel:+902165980583">+90 216 598 05 83</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label" data-i18n="contact.email">E-POSTA</div>
+          <div class="contact-val">
+            <a href="mailto:info@brgdefence.com">info@brgdefence.com</a><br>
+            <a href="mailto:sales@brgdefence.com">sales@brgdefence.com</a>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form">
+        <div class="form-group">
+          <label class="form-label" data-i18n="contact.name_label">AD SOYAD</label>
+          <input type="text" class="form-input" data-i18n="contact.name_placeholder" placeholder="Adınız Soyadınız">
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="contact.email_label">E-POSTA ADRESİ</label>
+          <input type="email" class="form-input" data-i18n="contact.email_placeholder" placeholder="E-posta adresiniz">
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="contact.msg_label">MESAJINIZ</label>
+          <textarea class="form-textarea" data-i18n="contact.msg_placeholder"
+            placeholder="Mesajınızı buraya yazın..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit" data-i18n="contact.btn">MESAJI GÖNDER</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="logo" style="margin-bottom:1.5rem">
+          BRG <span>&nbsp;DEFENCE</span>
+        </a>
+        <p style="color:var(--gray); font-size:0.9rem; max-width:300px; line-height:1.7;" data-i18n="footer.desc">
+          Yüksek kaliteli savunma sanayii çözümleri ve hassas mühendislik ile yerli üretim pistol teknolojileri.
+        </p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title" data-i18n="footer.col_products">ÜRÜNLER</div>
+        <ul class="footer-links">
+          <li><a href="#">BRG9 ELITE GEN 1</a></li>
+          <li><a href="#">BRG9 ELITE GEN 2</a></li>
+          <li><a href="#">TACTICAL</a></li>
+          <li><a href="#">BRG9 FD</a></li>
+          <li><a href="#">BRG9 FDX</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title" data-i18n="footer.col_corporate">KURUMSAL</div>
+        <ul class="footer-links">
+          <li data-i18n="nav.about"><a href="#">Hakkımızda</a></li>
+          <li data-i18n="certs.title"><a href="#">Sertifikalar</a></li>
+          <li><a href="#">Kariyer</a></li>
+          <li data-i18n="nav.contact"><a href="#">İletişim</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title" data-i18n="footer.col_contact">BİZE ULAŞIN</div>
+        <ul class="footer-links">
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">YouTube</a></li>
+          <li><a href="#">Twitter</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy" data-i18n="footer.rights">
+        © 2026 BRG DEFENCE. Tüm Hakları Saklıdır. <span>Burgu Metal A.Ş.</span>
+      </div>
+      <div class="footer-copy" style="font-size:0.7rem;" data-i18n="footer.location">
+        Pendik / İstanbul · Türkiye
+      </div>
+    </div>
+  </footer>
+  <!-- SCRIPTS -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script defer src="https://unpkg.com/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script defer src="https://unpkg.com/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script defer src="https://unpkg.com/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
+
+  <script defer src="assets/models/brg9-gen1.js"></script>
+  <script defer src="assets/models/brg9-gen2.js"></script>
+  <script defer src="assets/models/brg9-tactical.js"></script>
+  <script defer src="assets/models/brg9-fd.js"></script>
+  <script defer src="js/stl-viewer.js"></script>
+
+  <script>
+    'use strict';
+
+    // Age Gate
+    const gate = document.getElementById('age-gate');
+    const ageYes = document.getElementById('age-yes');
+    if (sessionStorage.getItem('brg-age')) {
+      gate.style.display = 'none';
+    } else {
+      ageYes.addEventListener('click', () => {
+        sessionStorage.setItem('brg-age', '1');
+        gate.style.opacity = '0';
+        gate.style.transition = 'opacity 0.4s';
+        setTimeout(() => { gate.style.display = 'none'; }, 400);
+      });
+    }
+
+    // Navbar
+    const header = document.getElementById('nav');
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
+    window.addEventListener('scroll', () => header.classList.toggle('bg', window.scrollY > 50));
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // Scroll Reveal
+    const revObs = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('in');
+    }), { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => revObs.observe(el));
+
+    // Counters — reads data-target attribute
+    const cntObs = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const target = parseInt(el.dataset.target || el.textContent);
+      let count = 0; const step = target / 50;
+      const timer = setInterval(() => {
+        count += step;
+        if (count >= target) { el.textContent = target; clearInterval(timer); }
+        else el.textContent = Math.floor(count);
+      }, 30);
+      cntObs.unobserve(el);
+    }), { threshold: 0.5 });
+    document.querySelectorAll('.stat-num').forEach(el => cntObs.observe(el));
+  </script>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import Translator from './assets/js/translate.js';
+
+    // Translation Init
+    const translator = new Translator();
+    window.setLanguage = (l) => translator.switchLang(l);
+    translator.init();
+
+    // Protocol Check (CORS Fix)
+    const isLocalFile = window.location.protocol === 'file:';
+
+    function createViewer(containerId, modelPath) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const loading = container.querySelector('.card-loading') || container.querySelector('.viewer-loading');
+
+      if (isLocalFile) {
+        if (loading) loading.innerHTML = `
+          <div style="display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:1rem;opacity:0.8;">
+            <svg width="30" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2">
+              <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+            </svg>
+            <span style="font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:.2em;color:var(--red);text-align:center;">GÜVENLİK KISITLAMASI</span>
+            <span style="font-family:'Barlow',sans-serif;font-size:0.55rem;color:var(--gray);text-transform:none;text-align:center;">Tarayıcı yerel dosyaları engelliyor.<br>Lütfen Live Server kullanın.</span>
+          </div>`;
+        return;
+      }
+
+      const w = container.clientWidth || 300;
+      const h = container.clientHeight || 500;
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(w, h);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
+      camera.position.set(0, 0, 3);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+      const key = new THREE.DirectionalLight(0xffffff, 1.4);
+      key.position.set(4, 6, 4); scene.add(key);
+      const fill = new THREE.DirectionalLight(0xffffff, 0.4);
+      fill.position.set(-4, 2, -3); scene.add(fill);
+      const rim = new THREE.PointLight(0xc8102e, 0.6, 15);
+      rim.position.set(-3, -1, 3); scene.add(rim);
+
+      const loader = new GLTFLoader();
+      loader.load(modelPath, (gltf) => {
+        const model = gltf.scene;
+        // Correct rotation for models exported horizontally BEFORE centering/scaling
+        if (modelPath.includes('brg9-gen1.glb') || modelPath.includes('brg9-fdx.glb')) {
+          model.rotation.x = -Math.PI / 2;
+          model.rotation.z = -Math.PI / 2;
+          model.updateMatrixWorld(true);
+          model.rotateOnWorldAxis(new THREE.Vector3(0, 1, 0), Math.PI);
+
+          // Force update the matrix so the bounding box calculates the post-rotation dimensions
+          model.updateMatrixWorld(true);
+        }
+
+        const box = new THREE.Box3();
+        model.traverse(child => {
+          if (child.isMesh) {
+            box.expandByObject(child);
+          }
+        });
+        const center = box.getCenter(new THREE.Vector3());
+        const size = box.getSize(new THREE.Vector3());
+
+        // Scale and center based on the rotated dimensions
+        const scale = 1.8 / Math.max(size.x, size.y, size.z);
+        model.scale.setScalar(scale);
+        model.position.sub(center.multiplyScalar(scale));
+
+        // To make rotating easier with an offset orientation, we'll wrap the model in a Group.
+        const pivot = new THREE.Group();
+        pivot.add(model);
+        scene.add(pivot);
+
+        if (loading) loading.style.display = 'none';
+
+        let angle = 0, hovered = false;
+        container.parentElement.addEventListener('mouseenter', () => hovered = true);
+        container.parentElement.addEventListener('mouseleave', () => hovered = false);
+        (function animate() {
+          requestAnimationFrame(animate);
+          angle += hovered ? 0.009 : 0.004;
+
+          pivot.rotation.y = angle;
+          renderer.render(scene, camera);
+        })();
+      }, undefined, (err) => {
+        console.error("Model load error:", err);
+        if (loading) loading.innerHTML = `
+          <div style="display:flex;flex-direction:column;align-items:center;gap:.8rem;opacity:0.5;">
+            <svg width="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z"/>
+              <path d="M12 8v4M12 16h.01"/>
+            </svg>
+            <span style="font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;">3D Model Yüklenemedi</span>
+          </div>`;
+      });
+
+      window.addEventListener('resize', () => {
+        const nw = container.clientWidth, nh = container.clientHeight || 500;
+        renderer.setSize(nw, nh);
+        camera.aspect = nw / nh;
+        camera.updateProjectionMatrix();
+      });
+    }
+
+    // Hero Viewer
+    createViewer('hero-viewer-container', 'models/brg9-gen1.glb');
+
+    // GLB dosyalarını /models/ klasörüne koyun
+    createViewer('viewer-gen1', 'models/brg9-gen1.glb');
+    createViewer('viewer-gen2', 'models/brg9-gen2.glb');
+    createViewer('viewer-tactical', 'models/brg9-tactical.glb');
+    createViewer('viewer-fd', 'models/brg9-fd.glb');
+    createViewer('viewer-fdx', 'models/brg9-fdx.glb');
+  </script>
+</body>
+
+</html>
